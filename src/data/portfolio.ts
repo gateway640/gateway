@@ -7,6 +7,9 @@ export interface PortfolioProject {
   filterGroup: "Business & Corporate" | "Services" | "Events & Non-Profit";
   image: string;
   liveUrl: string;
+  timeline: string;
+  techStack: string[];
+  servicesUsed: { label: string; href: string }[];
   summary: string;
   challenge: string;
   solution: string;
@@ -24,6 +27,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     filterGroup: "Business & Corporate",
     image: "/images/portfolio/hmw.jpeg",
     liveUrl: "https://harshaworldwidemovers.com/",
+    timeline: "2 Weeks",
+    techStack: ["Responsive UI", "PHP / HTML5", "WhatsApp Funnel", "Local SEO"],
+    servicesUsed: [
+      { label: "Website Design", href: "/services/website-design" },
+      { label: "Website Development", href: "/services/website-development" },
+      { label: "SEO Services", href: "/services/seo-services" },
+    ],
     summary:
       "A high-trust corporate relocation and moving services platform designed for domestic, corporate, and international logistics enquiries from Visakhapatnam.",
     challenge:
@@ -50,6 +60,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     filterGroup: "Services",
     image: "/images/portfolio/purpose.jpeg",
     liveUrl: "https://purposepestcontrol.in/",
+    timeline: "10 Days",
+    techStack: ["Mobile-First Grid", "Service Area SEO", "Lead Capture", "Performance Tuning"],
+    servicesUsed: [
+      { label: "Website Design", href: "/services/website-design" },
+      { label: "SEO Services", href: "/services/seo-services" },
+      { label: "Google Ads", href: "/services/google-ads" },
+    ],
     summary:
       "A conversion-focused local service website engineered for residential and commercial pest management leads in Kadapa and surrounding districts.",
     challenge:
@@ -76,6 +93,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     filterGroup: "Events & Non-Profit",
     image: "/images/portfolio/santhuflower.jpeg",
     liveUrl: "https://santhuflowerdecoration.com/",
+    timeline: "2 Weeks",
+    techStack: ["Visual Gallery UI", "Responsive Grid", "WhatsApp Booking", "Brand Styling"],
+    servicesUsed: [
+      { label: "Website Design", href: "/services/website-design" },
+      { label: "Graphic Design", href: "/services/graphic-design" },
+      { label: "Digital Marketing", href: "/services/digital-marketing" },
+    ],
     summary:
       "An expressive visual event and wedding decoration showcase highlighting bespoke floral mandaps, stage styling, and celebration gallery portfolios.",
     challenge:
@@ -102,6 +126,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     filterGroup: "Business & Corporate",
     image: "/images/portfolio/alpha.jpeg",
     liveUrl: "https://alphaaind.com/",
+    timeline: "3 Weeks",
+    techStack: ["B2B Catalog UI", "Product Taxonomy", "Quote Funnel", "Responsive CSS"],
+    servicesUsed: [
+      { label: "Website Development", href: "/services/website-development" },
+      { label: "SEO Services", href: "/services/seo-services" },
+      { label: "Website Maintenance", href: "/services/website-maintenance" },
+    ],
     summary:
       "A structured B2B industrial supply and fire-safety equipment catalog website serving industrial clients, factories, and commercial safety teams.",
     challenge:
@@ -128,6 +159,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     filterGroup: "Events & Non-Profit",
     image: "/images/portfolio/futurewingstrust.jpeg",
     liveUrl: "https://futurewingstrust.org/",
+    timeline: "2 Weeks",
+    techStack: ["Accessible UI", "Cause Architecture", "Donation Funnel", "SEO Foundations"],
+    servicesUsed: [
+      { label: "Website Design", href: "/services/website-design" },
+      { label: "Domain & Hosting", href: "/services/domain-hosting" },
+      { label: "Website Maintenance", href: "/services/website-maintenance" },
+    ],
     summary:
       "A warm, transparent NGO portal highlighting child education, healthcare assistance, and women empowerment initiatives with clear supporter & donation journeys.",
     challenge:
@@ -153,3 +191,7 @@ export const PORTFOLIO_FILTERS = [
   "Services",
   "Events & Non-Profit",
 ] as const;
+
+export function getPortfolioBySlug(slug: string): PortfolioProject | undefined {
+  return PORTFOLIO_PROJECTS.find((p) => p.slug === slug);
+}

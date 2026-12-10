@@ -1,42 +1,317 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0d0f12;
-  --gw-sky-deep: #0066cc;
-  --gw-sky-mid: #168eea;
-  --gw-sky-bright: #34b3f7;
-  --gw-lime: #d4fa4b;
-  --gw-lime-hover: #c5ee31;
-  --gw-ink: #0d0f12;
-  --gw-muted: #717882;
-  --gw-surface: #f4f5f7;
-  --gw-border: #e6e8ec;
+  --background: #fafafc;
+  --foreground: #0a0d14;
+  --surface: #ffffff;
+  --surface-muted: #f2f5f9;
+  --brand-cyan: #00b8d9;
+  --brand-cyan-bright: #00d3f3;
+  --brand-blue: #0284c7;
+  --brand-deep: #0369a1;
+  --gw-ink: #0a0d14;
+  --gw-muted: #64748b;
+  --gw-border: #e2e8f0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-blue: var(--brand-blue);
+  --font-sans: var(--font-outfit), var(--font-inter), var(--font-plus-jakarta),
+    ui-sans-serif, system-ui, sans-serif;
+  --font-outfit: var(--font-outfit), var(--font-plus-jakarta), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-space: var(--font-space-grotesk), var(--font-outfit), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #ffffff;
-  color: #0d0f12;
+  background-color: #fafafc;
+  color: #0a0d14;
 }
 
 body {
-  background: #ffffff;
-  color: #0d0f12;
-  font-family: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  background: #fafafc;
+  color: #0a0d14;
+  font-family: var(--font-outfit), var(--font-inter), var(--font-plus-jakarta),
+    ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Smooth horizontal marquee for logo strip */
+/* ==========================================================================
+   Spotmies-Inspired Light Theme Hero Typography & Micro-Particle Animations
+   ========================================================================== */
+
+.hero-text {
+  font-size: clamp(42px, 8.6vw, 102px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.88;
+  z-index: 40;
+  position: relative;
+  text-align: center;
+}
+
+.hero-text .light-slate-gradient {
+  background: linear-gradient(180deg, #64748b 0%, #334155 100%);
+  background-size: 100% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.hero-text .ink-line {
+  color: #0a0d14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 16px);
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+@keyframes drawOnSymbol {
+  0% {
+    clip-path: inset(100% -50% -50% -50%);
+    transform: scale(0.9);
+  }
+  100% {
+    clip-path: inset(-50% -50% -50% -50%);
+    transform: scale(1);
+  }
+}
+
+.icon-fingerprint {
+  width: clamp(34px, 5.4vw, 66px);
+  height: clamp(34px, 5.4vw, 66px);
+  color: #0284c7;
+  overflow: visible;
+  animation: drawOnSymbol 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  margin-top: 0.12em;
+}
+
+@keyframes variableColorWave {
+  0%,
+  10% {
+    opacity: 0.22;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  40%,
+  60% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(0, 184, 217, 0.55));
+  }
+  90%,
+  100% {
+    opacity: 0.22;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+.icon-fingerprint path {
+  opacity: 0.22;
+  animation: variableColorWave 2.5s infinite ease-in-out;
+  animation-delay: 1.2s;
+}
+.icon-fingerprint path:nth-of-type(1) {
+  animation-delay: calc(1.2s + 0s);
+}
+.icon-fingerprint path:nth-of-type(2) {
+  animation-delay: calc(1.2s + 0.1s);
+}
+.icon-fingerprint path:nth-of-type(3) {
+  animation-delay: calc(1.2s + 0.2s);
+}
+.icon-fingerprint path:nth-of-type(4) {
+  animation-delay: calc(1.2s + 0.3s);
+}
+.icon-fingerprint path:nth-of-type(5) {
+  animation-delay: calc(1.2s + 0.4s);
+}
+.icon-fingerprint path:nth-of-type(6) {
+  animation-delay: calc(1.2s + 0.5s);
+}
+
+@keyframes floatAndGlow {
+  0% {
+    transform: translateY(4px) rotate(45deg) scale(0.95);
+  }
+  50% {
+    transform: translateY(-8px) rotate(53deg) scale(1.05);
+  }
+  100% {
+    transform: translateY(4px) rotate(45deg) scale(0.95);
+  }
+}
+
+.icon-sparkle-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatAndGlow 4s ease-in-out infinite;
+  position: relative;
+  width: clamp(38px, 6.2vw, 80px);
+  height: clamp(38px, 6.2vw, 80px);
+}
+
+.sparkle-body {
+  position: absolute;
+  width: 95%;
+  height: 95%;
+  z-index: 1;
+  overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(0, 184, 217, 0.55))
+    drop-shadow(0 4px 24px rgba(2, 132, 199, 0.35));
+}
+
+.sparkle-core {
+  position: absolute;
+  width: 44%;
+  height: 44%;
+  z-index: 2;
+  overflow: visible;
+  filter: blur(1.5px) drop-shadow(0 0 8px rgba(255, 255, 255, 0.95));
+}
+
+.particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 25 25' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12.2754 24.5215C12.7246 24.5215 13.0664 24.209 13.1348 23.7402C14.1797 15.0879 15.2539 13.9941 23.7305 13.125C24.1992 13.0762 24.541 12.7148 24.541 12.2656C24.541 11.8066 24.1992 11.4453 23.7305 11.4062C15.2539 10.5273 14.1797 9.44336 13.1348 0.791016C13.0664 0.3125 12.7246 0 12.2754 0C11.8359 0 11.4844 0.3125 11.4062 0.791016C10.3711 9.44336 9.28711 10.5273 0.820312 11.4062C0.341797 11.4453 0 11.8066 0 12.2656C0 12.7148 0.341797 13.0664 0.820312 13.125C9.26758 14.209 10.293 15.0781 11.4062 23.7402C11.4844 24.209 11.8359 24.5215 12.2754 24.5215Z' fill='%230284c7'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+}
+
+@keyframes twinkle {
+  0% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)))
+      scale(0);
+    opacity: 0;
+    filter: hue-rotate(var(--hue, 0deg)) brightness(1);
+  }
+  50% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)))
+      scale(var(--s));
+    opacity: 1;
+    filter: hue-rotate(var(--hue, 0deg)) brightness(1.15)
+      drop-shadow(0 0 5px rgba(0, 184, 217, 0.75));
+  }
+  100% {
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)))
+      scale(0);
+    opacity: 0;
+    filter: hue-rotate(var(--hue, 0deg)) brightness(1);
+  }
+}
+
+.p1 {
+  --tx: 0px;
+  --ty: -18px;
+  --s: 1.2;
+  animation: twinkle 1.5s infinite ease-in-out 0.1s;
+}
+.p2 {
+  --tx: 18px;
+  --ty: 0px;
+  --s: 0.9;
+  animation: twinkle 2s infinite ease-in-out 0.5s;
+  --hue: 25deg;
+}
+.p3 {
+  --tx: -12px;
+  --ty: -12px;
+  --s: 0.7;
+  animation: twinkle 1.8s infinite ease-in-out 0.2s;
+  --hue: -18deg;
+}
+.p4 {
+  --tx: 15px;
+  --ty: 15px;
+  --s: 1.1;
+  animation: twinkle 1.6s infinite ease-in-out 0.7s;
+}
+.p5 {
+  --tx: -15px;
+  --ty: 15px;
+  --s: 0.8;
+  animation: twinkle 2.1s infinite ease-in-out 0.3s;
+  --hue: 35deg;
+}
+.p6 {
+  --tx: 25px;
+  --ty: -10px;
+  --s: 0.65;
+  animation: twinkle 1.4s infinite ease-in-out 0.8s;
+}
+.p7 {
+  --tx: -20px;
+  --ty: 5px;
+  --s: 1;
+  animation: twinkle 1.9s infinite ease-in-out 0.4s;
+  --hue: -30deg;
+}
+.p8 {
+  --tx: 5px;
+  --ty: 20px;
+  --s: 0.9;
+  animation: twinkle 1.7s infinite ease-in-out 0.9s;
+  --hue: 18deg;
+}
+.p9 {
+  --tx: -8px;
+  --ty: 25px;
+  --s: 0.7;
+  animation: twinkle 2.2s infinite ease-in-out 0.6s;
+  --hue: 12deg;
+}
+.p10 {
+  --tx: 22px;
+  --ty: 10px;
+  --s: 0.8;
+  animation: twinkle 1.5s infinite ease-in-out 0.2s;
+  --hue: -10deg;
+}
+
+/* ==========================================================================
+   Marquee, Orbit, Light-Beam Divider & Shimmer Keyframes
+   ========================================================================== */
+
+@keyframes perspective-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.perspective-marquee-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  width: max-content;
+  animation: perspective-marquee-scroll 42s linear infinite;
+}
+
+.perspective-marquee-track:hover {
+  animation-play-state: paused;
+}
+
 @keyframes gw-marquee {
   0% {
     transform: translateX(0%);
@@ -49,43 +324,92 @@ body {
 .animate-gw-marquee {
   display: flex;
   width: max-content;
-  animation: gw-marquee 32s linear infinite;
+  animation: gw-marquee 34s linear infinite;
 }
 
 .animate-gw-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Subtle floating bob for hero cards */
-@keyframes gw-float-slow {
-  0%,
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit 26s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 26s linear infinite;
+}
+
+@keyframes beam-slide {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
   100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
+    opacity: 0;
+    transform: translateX(200%);
   }
 }
 
-.gw-perspective-stage {
-  perspective: 1400px;
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
 }
 
-/* Custom scrollbar refinement */
+@keyframes fillProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Scrollbars & Utilities
+   ========================================================================== */
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f5f7;
+  background: #f1f5f9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd2db;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9ca5b2;
+  background: #94a3b8;
 }

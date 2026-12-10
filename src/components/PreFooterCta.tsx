@@ -12,7 +12,7 @@ interface PreFooterCtaProps {
 export function PreFooterCta({
   eyebrow = "Start Your Project",
   title = "Let's turn your ideas into digital success.",
-  subtitle = "Talk to Gateway Webs today for a tailored website, e-commerce store, mobile application, or SEO growth roadmap.",
+  subtitle = "Talk to Gateway Webs today for a tailored website, Android/iOS mobile app, custom software, or #1 SEO growth roadmap.",
 }: PreFooterCtaProps) {
   return (
     <section className="px-2.5 sm:px-5 md:px-6 pb-4 pt-6">

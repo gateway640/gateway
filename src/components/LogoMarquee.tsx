@@ -6,26 +6,26 @@ import {
   HeartHandshake,
   Globe,
   Code2,
-  Sparkles,
+  Smartphone,
 } from "lucide-react";
 
-const CLIENT_LOGOS = [
+const TRUST_ITEMS = [
   { name: "Harsha Worldwide", icon: Truck },
   { name: "Purpose Pest Control", icon: ShieldCheck },
   { name: "Santhu Events", icon: Flower2 },
   { name: "Alphaa Industrial", icon: Factory },
   { name: "Future Wings Trust", icon: HeartHandshake },
-  { name: "Vizag Digital Hub", icon: Globe },
-  { name: "Hyderabad IT Desk", icon: Code2 },
-  { name: "Kakinada Web Studio", icon: Sparkles },
+  { name: "Vizag HQ & Srikakulam", icon: Globe },
+  { name: "Next.js & Software", icon: Code2 },
+  { name: "Android & iOS Apps", icon: Smartphone },
 ];
 
 export function LogoMarquee() {
-  const repeated = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
+  const repeated = [...TRUST_ITEMS, ...TRUST_ITEMS];
 
   return (
     <section
-      aria-label="Trusted Clients and Regional Hubs"
+      aria-label="Trusted Clients and Engineering Hubs"
       className="py-10 sm:py-12 border-b border-[#ECEFF3] overflow-hidden bg-white"
     >
       <div className="animate-gw-marquee flex items-center gap-12 sm:gap-16">

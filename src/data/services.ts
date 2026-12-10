@@ -2,9 +2,9 @@ import type { FAQItem } from "./site";
 
 export type ServiceCategory =
   | "Web & E-Commerce"
+  | "Apps & Software"
   | "SEO & Growth"
-  | "Apps & Branding"
-  | "Cloud & Care";
+  | "Design & Cloud Care";
 
 export interface ServiceSolutionCard {
   title: string;
@@ -192,9 +192,9 @@ export const SERVICES: ServiceData[] = [
           "Yes. Semantic HTML tags, fast asset loading, clean URL slugs, and meta tags are built into the foundation of every design.",
       },
     ],
-    seoTitle: "Website Design Company in India | Custom Responsive Web Design",
+    seoTitle: "Website Design Company | Custom Responsive UI/UX & Web Design | Gateway Webs",
     seoDescription:
-      "Gateway Webs delivers modern, responsive, and SEO-friendly website design services for businesses across Visakhapatnam, Hyderabad, and India.",
+      "Award-grade responsive website design agency serving Visakhapatnam (Vizag), Srikakulam, Hyderabad, India & global clients. Fast, conversion-first web design.",
   },
   {
     slug: "website-development",
@@ -348,9 +348,9 @@ export const SERVICES: ServiceData[] = [
           "Yes—you receive full ownership of your website along with dependable maintenance and feature enhancement plans.",
       },
     ],
-    seoTitle: "Website Development Company in India | Custom Web Apps & PHP",
+    seoTitle: "Website Development Company | Next.js, React & Full-Stack Web Apps | Gateway Webs",
     seoDescription:
-      "Fast, secure, custom website development services by Gateway Webs—Next.js, PHP, MySQL, WordPress, and business web applications across India.",
+      "Top full-stack website development agency building fast Next.js, React, PHP & WordPress web platforms for startups and enterprises in Vizag, Srikakulam, Hyderabad, India & worldwide.",
   },
   {
     slug: "ecommerce-development",
@@ -650,9 +650,9 @@ export const SERVICES: ServiceData[] = [
           "Yes. You receive transparent updates covering keyword ranking changes, traffic metrics, technical improvements, and next-month priorities.",
       },
     ],
-    seoTitle: "SEO Services Company in India | Technical & Local SEO Experts",
+    seoTitle: "SEO Services & Technical Search Agency | Global & Local SEO Experts | Gateway Webs",
     seoDescription:
-      "Boost Google rankings and organic leads with Gateway Webs SEO services—technical SEO, on-page optimization, and local SEO across India.",
+      "Rank #1 on Google and AI search engines with Gateway Webs SEO—technical audits, Schema.org, Core Web Vitals, and local SEO in Vizag, Srikakulam, Hyderabad, India & globally.",
   },
   {
     slug: "digital-marketing",
@@ -1090,7 +1090,7 @@ export const SERVICES: ServiceData[] = [
     slug: "graphic-design",
     title: "Graphic Design",
     shortTitle: "Graphic Design",
-    category: "Apps & Branding",
+    category: "Design & Cloud Care",
     eyebrow: "Brand Identity & Visuals",
     heroTitle: "Make your brand memorable across digital & print.",
     heroSubtitle:
@@ -1236,7 +1236,7 @@ export const SERVICES: ServiceData[] = [
     slug: "mobile-app-development",
     title: "Mobile App Development",
     shortTitle: "Mobile App Development",
-    category: "Apps & Branding",
+    category: "Apps & Software",
     eyebrow: "iOS, Android & Cross-Platform",
     heroTitle: "Build intuitive mobile apps your customers love daily.",
     heroSubtitle:
@@ -1374,15 +1374,161 @@ export const SERVICES: ServiceData[] = [
           "Yes. We offer ongoing maintenance plans covering OS upgrades, bug fixes, server monitoring, and new feature releases.",
       },
     ],
-    seoTitle: "Mobile App Development Company India | Android & iOS Apps",
+    seoTitle: "Mobile App Development Company | Android, iOS, Flutter & React Native | Gateway Webs",
     seoDescription:
-      "Transform your business idea into a modern Android or iOS mobile application with Gateway Webs—custom UI/UX, secure backends, and store launch.",
+      "World-class Android, iOS, React Native, and Flutter mobile app development agency serving Visakhapatnam (Vizag), Srikakulam, Hyderabad, India, and clients worldwide.",
+  },
+  {
+    slug: "software-development",
+    title: "Custom Software Development",
+    shortTitle: "Software Development",
+    category: "Apps & Software",
+    eyebrow: "CRM, ERP, SaaS & Automation",
+    heroTitle: "Engineer bespoke software built around your exact operations.",
+    heroSubtitle:
+      "Custom CRM portals, ERP systems, multi-tenant SaaS products, billing & inventory software, and secure API automation built for scale worldwide.",
+    summary:
+      "Custom business software, CRM/ERP platforms, SaaS engineering, GST billing, inventory tracking, and API workflow automation.",
+    overviewHeading: "Replace fragmented spreadsheets with software you truly own",
+    overviewParagraphs: [
+      "Off-the-shelf software forces growing businesses into rigid workflows and rising per-seat subscription fees. Gateway Webs engineers tailored web and cloud software around your exact operational rules, approval layers, and reporting needs.",
+      "Whether you run logistics across Visakhapatnam and Srikakulam, manage clinics, oversee real estate bookings, or launch a global SaaS startup, our software engineers build fast, secure platforms using Node.js, Next.js, TypeScript, PHP/Laravel, PostgreSQL, and AWS.",
+    ],
+    highlights: [
+      "Custom CRM, ERP, Inventory & GST Billing Portals",
+      "Multi-Tenant SaaS Product Architecture & Cloud APIs",
+      "Role-Based Access Control & Audit-Ready Databases",
+      "100% Source Code Ownership & Long-Term Scaling",
+    ],
+    solutionsHeading: "Custom software systems we engineer",
+    solutionsSubheading:
+      "Purpose-built operational platforms engineered for reliability, security, and speed.",
+    solutions: [
+      {
+        title: "Custom CRM & Lead Pipelines",
+        description:
+          "Capture enquiries from websites, WhatsApp, and ads with automated follow-ups, staff assignment, and conversion reports.",
+      },
+      {
+        title: "ERP & Operations Management",
+        description:
+          "Unify HR attendance, purchase orders, vendor billing, project milestones, and multi-branch reporting in one dashboard.",
+      },
+      {
+        title: "SaaS Application Engineering",
+        description:
+          "Launch scalable subscription SaaS products with multi-tenancy, Stripe/Razorpay billing, analytics, and team permissions.",
+      },
+      {
+        title: "Inventory & Warehouse Software",
+        description:
+          "Track stock levels, barcode/SKU movement, dealer pricing tiers, and low-stock alerts in real time.",
+      },
+      {
+        title: "Billing & Invoicing Systems",
+        description:
+          "Automated GST invoices, quotation builders, payment reconciliation, and downloadable PDF statements.",
+      },
+      {
+        title: "API & Legacy System Integration",
+        description:
+          "Connect payment gateways, WhatsApp Business APIs, shipping couriers, accounting tools, and mobile apps smoothly.",
+      },
+    ],
+    techOrTypesHeading: "Our software engineering stack",
+    techOrTypesSubheading:
+      "Modern, proven technologies built for long-term maintainability and speed.",
+    techOrTypes: [
+      {
+        title: "TypeScript, Next.js & Node.js",
+        description: "Type-safe full-stack engineering for ultra-responsive cloud software portals.",
+      },
+      {
+        title: "PHP / Laravel & REST APIs",
+        description: "Battle-tested business backends with clean MVC structure and fast API endpoints.",
+      },
+      {
+        title: "PostgreSQL, MySQL & MongoDB",
+        description: "Indexed relational and document databases engineered for reliable reporting at scale.",
+      },
+      {
+        title: "Cloud Hosting & Security",
+        description: "Automated backups, encrypted credentials, role permissions, and zero-downtime deploys.",
+      },
+    ],
+    whyHeading: "Software built for real teams—not unnecessary bloat",
+    whyPoints: [
+      {
+        title: "100% Workflow Fit",
+        description: "Every screen mirrors how your sales, operations, and finance teams actually work.",
+      },
+      {
+        title: "Full Source Code Ownership",
+        description: "Zero vendor lock-in or escalating per-user SaaS license surprises.",
+      },
+      {
+        title: "Web + Mobile App Ready",
+        description: "Shared API architecture so your Android/iOS field apps stay synced instantaneously.",
+      },
+      {
+        title: "Dedicated Support Desk",
+        description: "Ongoing feature upgrades, server monitoring, and direct access to our engineering team.",
+      },
+    ],
+    processHeading: "How we architect and deliver custom software",
+    processSteps: [
+      {
+        step: "01",
+        title: "Workflow Discovery & Mapping",
+        description: "Audit current spreadsheets, bottlenecks, user roles, and integration requirements.",
+      },
+      {
+        step: "02",
+        title: "Database & UI Architecture",
+        description: "Design clean data schemas, interactive dashboard prototypes, and API contracts.",
+      },
+      {
+        step: "03",
+        title: "Agile Sprint Engineering",
+        description: "Build core modules with weekly staging demos so your team tests early and often.",
+      },
+      {
+        step: "04",
+        title: "QA, Training & Launch",
+        description: "Perform security & load QA, train your staff, deploy to cloud, and support growth.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What types of custom software does Gateway Webs build?",
+        answer:
+          "We build custom CRM systems, ERP portals, inventory & GST billing software, multi-tenant SaaS products, clinic/hospital portals, booking engines, and custom API integrations.",
+      },
+      {
+        question: "Do we own the source code of custom software built by Gateway Webs?",
+        answer:
+          "Yes. Upon project completion, you retain full ownership of your codebase, database schema, and intellectual property.",
+      },
+      {
+        question: "Can custom software connect with our website, WhatsApp, and mobile apps?",
+        answer:
+          "Yes. We build clean REST/GraphQL APIs connecting your marketing website, WhatsApp alerts, payment gateways, and Android/iOS mobile apps.",
+      },
+      {
+        question: "Do you build software for companies in Visakhapatnam, Srikakulam, Hyderabad, and globally?",
+        answer:
+          "Yes. Our offices in Visakhapatnam, Kakinada, and Hyderabad serve local enterprises as well as international SaaS and business clients globally.",
+      },
+    ],
+    seoTitle: "Custom Software Development Company | CRM, ERP & SaaS | Gateway Webs",
+    seoDescription:
+      "Bespoke CRM, ERP, SaaS, billing, inventory & cloud software development company serving Visakhapatnam (Vizag), Srikakulam, Hyderabad, India, and global enterprises.",
   },
   {
     slug: "domain-hosting",
     title: "Domain & Web Hosting",
     shortTitle: "Domain & Web Hosting",
-    category: "Cloud & Care",
+    category: "Design & Cloud Care",
     eyebrow: "Infrastructure & Security",
     heroTitle: "Reliable domains, fast hosting & ironclad SSL.",
     heroSubtitle:
@@ -1528,7 +1674,7 @@ export const SERVICES: ServiceData[] = [
     slug: "website-maintenance",
     title: "Website Maintenance",
     shortTitle: "Website Maintenance",
-    category: "Cloud & Care",
+    category: "Design & Cloud Care",
     eyebrow: "Website Care & Support",
     heroTitle: "Keep your website fast, secure & updated every single day.",
     heroSubtitle:
@@ -1675,9 +1821,9 @@ export const SERVICES: ServiceData[] = [
 export const SERVICE_CATEGORIES: ("All" | ServiceCategory)[] = [
   "All",
   "Web & E-Commerce",
+  "Apps & Software",
   "SEO & Growth",
-  "Apps & Branding",
-  "Cloud & Care",
+  "Design & Cloud Care",
 ];
 
 export function getServiceBySlug(slug: string): ServiceData | undefined {

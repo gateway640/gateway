@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -14,11 +17,15 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/index.php", destination: "/", permanent: true },
+      { source: "/index.html", destination: "/", permanent: true },
       { source: "/about.php", destination: "/about", permanent: true },
+      { source: "/about.html", destination: "/about", permanent: true },
       { source: "/services.php", destination: "/services", permanent: true },
+      { source: "/services.html", destination: "/services", permanent: true },
       { source: "/portfolio.php", destination: "/portfolio", permanent: true },
       { source: "/portfolio.html", destination: "/portfolio", permanent: true },
       { source: "/blog.php", destination: "/blog", permanent: true },
+      { source: "/blog.html", destination: "/blog", permanent: true },
       { source: "/contact.php", destination: "/contact", permanent: true },
       { source: "/contact.html", destination: "/contact", permanent: true },
       { source: "/privacy-policy.php", destination: "/privacy-policy", permanent: true },
@@ -30,6 +37,9 @@ const nextConfig: NextConfig = {
       { source: "/website-development.php", destination: "/services/website-development", permanent: true },
       { source: "/website-development.html", destination: "/services/website-development", permanent: true },
       { source: "/web-development.html", destination: "/services/website-development", permanent: true },
+      { source: "/web-development.php", destination: "/services/website-development", permanent: true },
+      { source: "/software-development.php", destination: "/services/software-development", permanent: true },
+      { source: "/software-development.html", destination: "/services/software-development", permanent: true },
       { source: "/ecommerce-development.php", destination: "/services/ecommerce-development", permanent: true },
       { source: "/ecommerce-development.html", destination: "/services/ecommerce-development", permanent: true },
       { source: "/seo-services.php", destination: "/services/seo-services", permanent: true },
@@ -44,6 +54,7 @@ const nextConfig: NextConfig = {
       { source: "/graphic-design.html", destination: "/services/graphic-design", permanent: true },
       { source: "/mobile-app-development.php", destination: "/services/mobile-app-development", permanent: true },
       { source: "/mobile-app-development.html", destination: "/services/mobile-app-development", permanent: true },
+      { source: "/app-development.html", destination: "/services/mobile-app-development", permanent: true },
       { source: "/domain-hosting.php", destination: "/services/domain-hosting", permanent: true },
       { source: "/domain-hosting.html", destination: "/services/domain-hosting", permanent: true },
       { source: "/website-maintenance.php", destination: "/services/website-maintenance", permanent: true },
@@ -56,6 +67,7 @@ const nextConfig: NextConfig = {
 
       // Location PHP legacy routes
       { source: "/visakhapatnam.php", destination: "/locations/visakhapatnam", permanent: true },
+      { source: "/vizag.php", destination: "/locations/visakhapatnam", permanent: true },
       { source: "/vizianagaram.php", destination: "/locations/vizianagaram", permanent: true },
       { source: "/srikakulam.php", destination: "/locations/srikakulam", permanent: true },
       { source: "/kakinada.php", destination: "/locations/kakinada", permanent: true },

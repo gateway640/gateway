@@ -11,10 +11,9 @@ export function BrandLogo({ variant = "light", href = "/" }: BrandLogoProps) {
   return (
     <Link
       href={href}
-      className="inline-flex items-center gap-2.5 group focus:outline-none"
+      className="inline-flex items-center gap-2.5 group focus:outline-none shrink-0"
       aria-label="Gateway Webs Home"
     >
-      {/* Crisp geometric GW shield monogram echoing the Gateway Webs mark */}
       <span
         className={`flex h-9 w-9 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${
           isLight
@@ -37,7 +36,7 @@ export function BrandLogo({ variant = "light", href = "/" }: BrandLogoProps) {
           />
           <path
             d="M18 15.5H24.5C24.5 20 21.5 23.5 18 25.8C14.5 23.5 11.5 20 11.5 15.2C11.5 11.5 14.3 8.8 18 8.8C20.2 8.8 22.1 9.8 23.2 11.3"
-            stroke={isLight ? "#D4FA4B" : "#D4FA4B"}
+            stroke="#D4FA4B"
             strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"

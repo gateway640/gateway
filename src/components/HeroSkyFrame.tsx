@@ -9,7 +9,7 @@ export function HomeHero() {
   return (
     <section className="px-2.5 sm:px-5 md:px-6 pt-2.5 sm:pt-4">
       <div className="relative overflow-hidden rounded-[24px] md:rounded-[32px] bg-[#0066CC] shadow-xl">
-        {/* Sky + Clouds Background Matching Reference */}
+        {/* Sky + Fluffy Clouds Backdrop matching reference */}
         <div className="absolute inset-0">
           <Image
             src="/images/sky-clouds.jpg"
@@ -19,7 +19,6 @@ export function HomeHero() {
             sizes="100vw"
             className="object-cover object-bottom"
           />
-          {/* Rich top azure veil ensuring razor-sharp white typography legibility */}
           <div
             className="absolute inset-0"
             style={{
@@ -34,18 +33,19 @@ export function HomeHero() {
 
         {/* Centered Hero Content */}
         <div className="relative z-10 mx-auto max-w-5xl px-5 pt-6 sm:pt-10 pb-2 text-center">
-          <h1 className="mx-auto max-w-3xl text-[36px] sm:text-[50px] md:text-[60px] font-medium tracking-[-0.03em] leading-[1.08] text-white">
+          <h1 className="mx-auto max-w-3xl text-[36px] sm:text-[52px] md:text-[62px] font-medium tracking-[-0.03em] leading-[1.07] text-white">
             Building the future with
             <br />
-            web, SEO &amp; strategy
+            web, apps &amp; SEO
           </h1>
 
-          <p className="mx-auto mt-5 max-w-lg text-[14px] sm:text-[15.5px] leading-relaxed text-white/90 font-normal">
-            Gateway Webs helps businesses across India unlock digital growth
-            through responsive websites, e-commerce, mobile apps, and result-driven SEO.
+          <p className="mx-auto mt-5 max-w-xl text-[14px] sm:text-[15.5px] leading-relaxed text-white/90 font-normal">
+            Gateway Webs engineers high-performing websites, Android &amp; iOS
+            mobile apps, custom business software, and result-driven SEO for
+            clients in India &amp; worldwide.
           </p>
 
-          {/* Dual Pill CTAs Matching Reference */}
+          {/* Dual Pill CTAs matching Reference */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Link
               href="/portfolio"
@@ -66,7 +66,7 @@ export function HomeHero() {
           </div>
         </div>
 
-        {/* Signature Curved 3D Floating Card Arc over Clouds */}
+        {/* Curved 3D Floating Card Arc over Clouds */}
         <div className="relative z-10">
           <HeroShowcaseArc />
         </div>
@@ -74,7 +74,7 @@ export function HomeHero() {
         {/* Rating Badge over Soft Cloud Horizon */}
         <div className="relative z-10 pb-8 sm:pb-10 pt-2 text-center">
           <p className="text-xs sm:text-[13px] font-medium text-white drop-shadow-sm">
-            Rated {SITE_CONFIG.ratingValue} by {SITE_CONFIG.clientsCount} clients across India
+            Rated {SITE_CONFIG.ratingValue} by {SITE_CONFIG.clientsCount} clients across India &amp; worldwide
           </p>
           <div
             className="mt-1.5 flex items-center justify-center gap-1"
@@ -117,7 +117,6 @@ export function PageHero({
   return (
     <section className="px-2.5 sm:px-5 md:px-6 pt-2.5 sm:pt-4">
       <div className="relative overflow-hidden rounded-[24px] md:rounded-[32px] bg-[#0066CC] shadow-lg">
-        {/* Sky + Clouds Background */}
         <div className="absolute inset-0">
           <Image
             src="/images/sky-clouds.jpg"
@@ -139,8 +138,10 @@ export function PageHero({
         <Navbar />
 
         <div className="relative z-10 mx-auto max-w-4xl px-5 pt-6 pb-14 sm:pt-10 sm:pb-16 text-center">
-          {/* Breadcrumb + Eyebrow Pill */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 text-[11px] font-medium tracking-wide text-white/90">
+          <nav
+            aria-label="Breadcrumb"
+            className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 text-[11px] font-medium tracking-wide text-white/90"
+          >
             {breadcrumbs.map((bc, idx) => (
               <span key={bc.label} className="inline-flex items-center gap-2">
                 {idx > 0 && <span className="text-white/50">/</span>}
@@ -149,11 +150,13 @@ export function PageHero({
                     {bc.label}
                   </Link>
                 ) : (
-                  <span className="text-[#D4FA4B] font-semibold">{bc.label}</span>
+                  <span className="text-[#D4FA4B] font-semibold">
+                    {bc.label}
+                  </span>
                 )}
               </span>
             ))}
-          </div>
+          </nav>
 
           <p className="mt-5 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#D4FA4B]">
             • {eyebrow}

@@ -3,13 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ChevronDown,
-  Menu,
-  X,
-  ArrowUpRight,
-  Phone,
-} from "lucide-react";
+import { ChevronDown, Menu, X, ArrowUpRight, Phone } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { SERVICES } from "@/data/services";
 import { INDUSTRIES } from "@/data/industries";
@@ -18,25 +12,29 @@ import { SITE_CONFIG } from "@/data/site";
 
 export function Navbar() {
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"services" | "more" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<"services" | "more" | null>(
+    null
+  );
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLDivElement>(null);
 
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setMobileOpen(false);
+    setOpenDropdown(null);
+  }
+
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 320);
+      setScrolled(window.scrollY > 340);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setMobileOpen(false);
-    setOpenDropdown(null);
-  }, [pathname]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -51,15 +49,23 @@ export function Navbar() {
   const navLinkClass =
     "text-[11px] font-semibold tracking-[0.12em] uppercase text-white/90 hover:text-white transition-colors inline-flex items-center gap-1 py-2";
 
+  const closeAll = () => {
+    setOpenDropdown(null);
+    setMobileOpen(false);
+  };
+
   return (
     <>
-      {/* Integrated Hero Navbar */}
+      {/* Integrated Hero Navbar matching Reference Design */}
       <header ref={navRef} className="relative z-40 w-full">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
           <BrandLogo variant="light" />
 
-          {/* Center Nav Links */}
-          <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
+          {/* Center Minimalist Nav */}
+          <nav
+            className="hidden lg:flex items-center gap-8"
+            aria-label="Main navigation"
+          >
             <Link href="/" className={navLinkClass}>
               Home
             </Link>
@@ -73,7 +79,9 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() =>
-                  setOpenDropdown(openDropdown === "services" ? null : "services")
+                  setOpenDropdown(
+                    openDropdown === "services" ? null : "services"
+                  )
                 }
                 className={navLinkClass}
                 aria-expanded={openDropdown === "services"}
@@ -87,17 +95,18 @@ export function Navbar() {
               </button>
 
               {openDropdown === "services" && (
-                <div className="absolute left-1/2 top-full pt-2 -translate-x-1/2 w-[540px]">
+                <div className="absolute left-1/2 top-full pt-2.5 -translate-x-1/2 w-[560px]">
                   <div className="rounded-2xl bg-white p-5 shadow-2xl border border-black/5 text-[#0D0F12]">
                     <div className="flex items-center justify-between border-b border-[#E6E8EC] pb-3 mb-3">
                       <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#717882]">
-                        All Digital &amp; IT Services
+                        Web, App, Software &amp; SEO Services
                       </span>
                       <Link
                         href="/services"
+                        onClick={closeAll}
                         className="text-xs font-semibold text-[#0066CC] hover:underline inline-flex items-center gap-1"
                       >
-                        Overview <ArrowUpRight className="h-3.5 w-3.5" />
+                        All 12 Services <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -105,12 +114,13 @@ export function Navbar() {
                         <Link
                           key={service.slug}
                           href={`/services/${service.slug}`}
+                          onClick={closeAll}
                           className="group rounded-xl px-3 py-2 hover:bg-[#F4F5F7] transition-colors flex items-center justify-between"
                         >
                           <span className="text-[13px] font-medium text-[#0D0F12] group-hover:text-[#0066CC]">
                             {service.shortTitle}
                           </span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-[#9CA3AF] opacity-0 group-hover:opacity-100 transition-opacity" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-[#9CA3AF] group-hover:text-[#0066CC]" />
                         </Link>
                       ))}
                     </div>
@@ -127,7 +137,7 @@ export function Navbar() {
               Portfolio
             </Link>
 
-            {/* More Links Dropdown (Industries, Locations, Blog, Contact) */}
+            {/* More Links Mega Dropdown */}
             <div
               className="relative"
               onMouseEnter={() => setOpenDropdown("more")}
@@ -150,77 +160,88 @@ export function Navbar() {
               </button>
 
               {openDropdown === "more" && (
-                <div className="absolute left-1/2 top-full pt-2 -translate-x-1/2 w-[560px]">
+                <div className="absolute left-1/2 top-full pt-2.5 -translate-x-1/2 w-[560px]">
                   <div className="rounded-2xl bg-white p-5 shadow-2xl border border-black/5 text-[#0D0F12]">
-                    <div className="grid grid-cols-3 gap-5">
+                    <div className="grid grid-cols-2 gap-6">
                       <div>
-                        <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#717882] mb-2.5">
-                          Industries
-                        </p>
-                        <div className="flex flex-col gap-1">
+                        <div className="flex items-center justify-between border-b border-[#E6E8EC] pb-2 mb-2.5">
+                          <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#717882]">
+                            Locations &amp; Global
+                          </span>
                           <Link
-                            href="/industries"
-                            className="text-[13px] font-semibold text-[#0066CC] py-1 hover:underline"
+                            href="/locations"
+                            onClick={closeAll}
+                            className="text-[11px] font-semibold text-[#0066CC] hover:underline"
                           >
-                            All Industries
+                            All Hubs
                           </Link>
-                          {INDUSTRIES.slice(0, 6).map((ind) => (
-                            <Link
-                              key={ind.slug}
-                              href={`/industries/${ind.slug}`}
-                              className="text-[13px] text-[#0D0F12]/80 hover:text-[#0066CC] py-1 transition-colors"
-                            >
-                              {ind.shortTitle}
-                            </Link>
-                          ))}
                         </div>
-                      </div>
-
-                      <div>
-                        <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#717882] mb-2.5">
-                          Locations
-                        </p>
-                        <div className="flex flex-col gap-1">
+                        <div className="grid grid-cols-1 gap-1">
                           {LOCATIONS.map((loc) => (
                             <Link
                               key={loc.slug}
                               href={`/locations/${loc.slug}`}
-                              className="text-[13px] text-[#0D0F12]/80 hover:text-[#0066CC] py-1 transition-colors"
+                              onClick={closeAll}
+                              className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#0D0F12] hover:bg-[#F4F5F7] hover:text-[#0066CC] transition-colors flex items-center justify-between"
                             >
-                              {loc.city}
+                              <span>{loc.shortName}</span>
+                              {loc.slug === "visakhapatnam" && (
+                                <span className="text-[10px] font-semibold text-[#0066CC] bg-[#E8F3FF] px-1.5 py-0.5 rounded">
+                                  HQ
+                                </span>
+                              )}
+                              {loc.slug === "global" && (
+                                <span className="text-[10px] font-semibold text-[#0D0F12] bg-[#D4FA4B] px-1.5 py-0.5 rounded">
+                                  Global
+                                </span>
+                              )}
                             </Link>
                           ))}
                         </div>
                       </div>
 
-                      <div>
-                        <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#717882] mb-2.5">
-                          Company
-                        </p>
-                        <div className="flex flex-col gap-1">
+                      <div className="flex flex-col justify-between">
+                        <div>
+                          <div className="flex items-center justify-between border-b border-[#E6E8EC] pb-2 mb-2.5">
+                            <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#717882]">
+                              Industries
+                            </span>
+                            <Link
+                              href="/industries"
+                              onClick={closeAll}
+                              className="text-[11px] font-semibold text-[#0066CC] hover:underline"
+                            >
+                              View All
+                            </Link>
+                          </div>
+                          <div className="grid grid-cols-1 gap-1">
+                            {INDUSTRIES.slice(0, 6).map((ind) => (
+                              <Link
+                                key={ind.slug}
+                                href={`/industries/${ind.slug}`}
+                                onClick={closeAll}
+                                className="rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-[#0D0F12] hover:bg-[#F4F5F7] hover:text-[#0066CC] transition-colors"
+                              >
+                                {ind.shortTitle}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="border-t border-[#E6E8EC] pt-3 mt-3 grid grid-cols-2 gap-1.5">
                           <Link
                             href="/blog"
-                            className="text-[13px] text-[#0D0F12]/80 hover:text-[#0066CC] py-1 transition-colors"
+                            onClick={closeAll}
+                            className="rounded-lg px-2.5 py-1.5 text-[13px] font-semibold text-[#0D0F12] bg-[#F4F5F7] hover:bg-[#E8F3FF] hover:text-[#0066CC] text-center"
                           >
-                            Insights &amp; Blog
+                            Blog &amp; Guides
                           </Link>
                           <Link
                             href="/contact"
-                            className="text-[13px] text-[#0D0F12]/80 hover:text-[#0066CC] py-1 transition-colors"
+                            onClick={closeAll}
+                            className="rounded-lg px-2.5 py-1.5 text-[13px] font-semibold text-[#0D0F12] bg-[#D4FA4B] hover:bg-[#c5ee31] text-center"
                           >
                             Contact Us
-                          </Link>
-                          <Link
-                            href="/privacy-policy"
-                            className="text-[13px] text-[#0D0F12]/80 hover:text-[#0066CC] py-1 transition-colors"
-                          >
-                            Privacy Policy
-                          </Link>
-                          <Link
-                            href="/terms-conditions"
-                            className="text-[13px] text-[#0D0F12]/80 hover:text-[#0066CC] py-1 transition-colors"
-                          >
-                            Terms &amp; Conditions
                           </Link>
                         </div>
                       </div>
@@ -231,48 +252,63 @@ export function Navbar() {
             </div>
           </nav>
 
-          {/* Right Action CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          {/* Right Electric Lime Pill CTA */}
+          <div className="hidden lg:flex items-center gap-3">
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#D4FA4B] hover:bg-[#c5ee31] text-[#0D0F12] text-[11px] font-bold tracking-[0.1em] uppercase px-5 py-2.5 transition-all duration-200 shadow-sm hover:-translate-y-0.5"
+              className="rounded-full bg-[#D4FA4B] hover:bg-[#c5ee31] text-[#0D0F12] text-[11px] font-bold tracking-[0.12em] uppercase px-5 py-2.5 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
             >
-              Get Quote
+              Get A Quote
             </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/25 transition-colors"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
           </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close Menu" : "Open Menu"}
+            aria-expanded={mobileOpen}
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
         </div>
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden mx-4 mb-4 rounded-2xl bg-white p-5 text-[#0D0F12] shadow-2xl border border-black/5">
-            <div className="flex flex-col divide-y divide-[#E6E8EC]">
-              <Link href="/" className="py-3 text-sm font-semibold">
+          <div className="lg:hidden mx-4 mb-4 rounded-2xl bg-white text-[#0D0F12] p-5 shadow-2xl border border-black/5">
+            <div className="space-y-1">
+              <Link
+                href="/"
+                onClick={closeAll}
+                className="block rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#F4F5F7]"
+              >
                 Home
               </Link>
-              <Link href="/about" className="py-3 text-sm font-semibold">
+              <Link
+                href="/about"
+                onClick={closeAll}
+                className="block rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#F4F5F7]"
+              >
                 About Us
               </Link>
 
-              {/* Mobile Services Accordion */}
-              <div className="py-2">
+              {/* Services Accordion */}
+              <div>
                 <button
                   type="button"
                   onClick={() =>
-                    setMobileAccordion(mobileAccordion === "services" ? null : "services")
+                    setMobileAccordion(
+                      mobileAccordion === "services" ? null : "services"
+                    )
                   }
-                  className="flex w-full items-center justify-between py-1.5 text-sm font-semibold"
+                  className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#F4F5F7]"
                 >
-                  <span>Services</span>
+                  <span>Services (12)</span>
                   <ChevronDown
                     className={`h-4 w-4 transition-transform ${
                       mobileAccordion === "services" ? "rotate-180" : ""
@@ -280,10 +316,11 @@ export function Navbar() {
                   />
                 </button>
                 {mobileAccordion === "services" && (
-                  <div className="mt-2 grid grid-cols-1 gap-1 pl-3 pb-2">
+                  <div className="pl-3 pt-1 pb-2 space-y-1">
                     <Link
                       href="/services"
-                      className="py-1.5 text-xs font-semibold text-[#0066CC]"
+                      onClick={closeAll}
+                      className="block rounded-lg px-3 py-1.5 text-xs font-semibold text-[#0066CC]"
                     >
                       All Services Overview
                     </Link>
@@ -291,7 +328,8 @@ export function Navbar() {
                       <Link
                         key={s.slug}
                         href={`/services/${s.slug}`}
-                        className="py-1.5 text-xs text-[#4B5563]"
+                        onClick={closeAll}
+                        className="block rounded-lg px-3 py-1.5 text-xs font-medium text-[#525866] hover:text-[#0D0F12]"
                       >
                         {s.shortTitle}
                       </Link>
@@ -300,12 +338,16 @@ export function Navbar() {
                 )}
               </div>
 
-              <Link href="/portfolio" className="py-3 text-sm font-semibold">
+              <Link
+                href="/portfolio"
+                onClick={closeAll}
+                className="block rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#F4F5F7]"
+              >
                 Portfolio
               </Link>
 
-              {/* Mobile Industries Accordion */}
-              <div className="py-2">
+              {/* Industries Accordion */}
+              <div>
                 <button
                   type="button"
                   onClick={() =>
@@ -313,7 +355,7 @@ export function Navbar() {
                       mobileAccordion === "industries" ? null : "industries"
                     )
                   }
-                  className="flex w-full items-center justify-between py-1.5 text-sm font-semibold"
+                  className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#F4F5F7]"
                 >
                   <span>Industries</span>
                   <ChevronDown
@@ -323,10 +365,11 @@ export function Navbar() {
                   />
                 </button>
                 {mobileAccordion === "industries" && (
-                  <div className="mt-2 grid grid-cols-2 gap-1 pl-3 pb-2">
+                  <div className="pl-3 pt-1 pb-2 space-y-1">
                     <Link
                       href="/industries"
-                      className="col-span-2 py-1.5 text-xs font-semibold text-[#0066CC]"
+                      onClick={closeAll}
+                      className="block rounded-lg px-3 py-1.5 text-xs font-semibold text-[#0066CC]"
                     >
                       All Industries
                     </Link>
@@ -334,7 +377,8 @@ export function Navbar() {
                       <Link
                         key={i.slug}
                         href={`/industries/${i.slug}`}
-                        className="py-1.5 text-xs text-[#4B5563]"
+                        onClick={closeAll}
+                        className="block rounded-lg px-3 py-1.5 text-xs font-medium text-[#525866] hover:text-[#0D0F12]"
                       >
                         {i.shortTitle}
                       </Link>
@@ -343,8 +387,8 @@ export function Navbar() {
                 )}
               </div>
 
-              {/* Mobile Locations Accordion */}
-              <div className="py-2">
+              {/* Locations Accordion */}
+              <div>
                 <button
                   type="button"
                   onClick={() =>
@@ -352,9 +396,9 @@ export function Navbar() {
                       mobileAccordion === "locations" ? null : "locations"
                     )
                   }
-                  className="flex w-full items-center justify-between py-1.5 text-sm font-semibold"
+                  className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#F4F5F7]"
                 >
-                  <span>Locations</span>
+                  <span>Locations &amp; Global</span>
                   <ChevronDown
                     className={`h-4 w-4 transition-transform ${
                       mobileAccordion === "locations" ? "rotate-180" : ""
@@ -362,65 +406,74 @@ export function Navbar() {
                   />
                 </button>
                 {mobileAccordion === "locations" && (
-                  <div className="mt-2 grid grid-cols-2 gap-1 pl-3 pb-2">
+                  <div className="pl-3 pt-1 pb-2 space-y-1">
+                    <Link
+                      href="/locations"
+                      onClick={closeAll}
+                      className="block rounded-lg px-3 py-1.5 text-xs font-semibold text-[#0066CC]"
+                    >
+                      All Hubs &amp; Global Delivery
+                    </Link>
                     {LOCATIONS.map((l) => (
                       <Link
                         key={l.slug}
                         href={`/locations/${l.slug}`}
-                        className="py-1.5 text-xs text-[#4B5563]"
+                        onClick={closeAll}
+                        className="block rounded-lg px-3 py-1.5 text-xs font-medium text-[#525866] hover:text-[#0D0F12]"
                       >
-                        {l.city}
+                        {l.shortName}
                       </Link>
                     ))}
                   </div>
                 )}
               </div>
 
-              <Link href="/blog" className="py-3 text-sm font-semibold">
-                Blog
+              <Link
+                href="/blog"
+                onClick={closeAll}
+                className="block rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#F4F5F7]"
+              >
+                Blog &amp; SEO Guides
               </Link>
-              <Link href="/contact" className="py-3 text-sm font-semibold">
+              <Link
+                href="/contact"
+                onClick={closeAll}
+                className="block rounded-xl px-3 py-2.5 text-sm font-semibold hover:bg-[#F4F5F7]"
+              >
                 Contact
               </Link>
             </div>
 
-            <div className="mt-4 flex flex-col gap-2.5">
-              <Link
-                href="/contact"
-                className="w-full rounded-full bg-[#D4FA4B] py-3 text-center text-xs font-bold uppercase tracking-wider text-[#0D0F12]"
-              >
-                Get Free Quote
-              </Link>
+            <div className="mt-4 pt-4 border-t border-[#E6E8EC] grid grid-cols-2 gap-2.5">
               <a
                 href={SITE_CONFIG.primaryPhoneHref}
-                className="w-full rounded-full border border-[#E6E8EC] py-2.5 text-center text-xs font-semibold text-[#0D0F12] inline-flex items-center justify-center gap-2"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#F4F5F7] px-4 py-2.5 text-xs font-semibold text-[#0D0F12]"
               >
-                <Phone className="h-3.5 w-3.5 text-[#0066CC]" />
-                {SITE_CONFIG.primaryPhone}
+                <Phone className="h-3.5 w-3.5" /> Call Now
               </a>
+              <Link
+                href="/contact"
+                onClick={closeAll}
+                className="inline-flex items-center justify-center gap-1 rounded-full bg-[#D4FA4B] px-4 py-2.5 text-xs font-bold text-[#0D0F12]"
+              >
+                Get Quote <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
           </div>
         )}
       </header>
 
-      {/* Subtle Sticky Floating Pill Header when scrolled deep into page */}
+      {/* Sticky Floating Glass Pill Bar on Scroll */}
       <div
-        className={`fixed top-3 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 hidden lg:block ${
+        className={`hidden lg:flex fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ${
           scrolled
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-4 pointer-events-none"
         }`}
       >
-        <div className="flex items-center gap-6 rounded-full bg-white/92 backdrop-blur-md border border-black/10 px-5 py-2 shadow-lg">
+        <div className="flex items-center gap-7 rounded-full bg-white/90 backdrop-blur-xl px-6 py-2.5 shadow-xl border border-black/8">
           <BrandLogo variant="dark" />
-          <div className="h-4 w-px bg-[#E6E8EC]" />
-          <nav className="flex items-center gap-5" aria-label="Floating navigation">
-            <Link
-              href="/"
-              className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#0D0F12]/75 hover:text-[#0066CC]"
-            >
-              Home
-            </Link>
+          <nav className="flex items-center gap-6" aria-label="Sticky navigation">
             <Link
               href="/services"
               className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#0D0F12]/75 hover:text-[#0066CC]"
@@ -440,10 +493,10 @@ export function Navbar() {
               Portfolio
             </Link>
             <Link
-              href="/industries"
+              href="/locations"
               className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#0D0F12]/75 hover:text-[#0066CC]"
             >
-              Industries
+              Locations
             </Link>
             <Link
               href="/blog"
